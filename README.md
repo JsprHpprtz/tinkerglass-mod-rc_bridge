@@ -63,6 +63,22 @@ Configure your EdgeTX / OpenTX radio's default **USB Mode** to **`Joystick`** (i
 
 ## Building & Testing
 
+### Read-only USB joystick check
+
+With a sibling tinkerglass checkout, run `bash tools/build_usb_probe.sh` on
+Linux. Set `CC` to a matching cross-compiler for a different Linux target.
+Run `./usb_probe` on the system hosting the controller, first unplugged and
+then in USB Joystick mode. Look for a new event path and axis count.
+Exit 1 means no matching readable device was found. Check USB host mode,
+the cable, and input permissions. Discovery scans event0 through event31.
+
+This uses the relay's USB discovery function without starting the relay or
+linking the radio flasher. It does not check stick mapping, failsafe,
+or aircraft compatibility. Goggles N3 hardware is untested. Do not flash
+the Goggles 3 image on an N3.
+
+### Host tests
+
 Run the host-side C unit test suite (requires a sibling `tinkerglass` checkout, or set `TG_PLATFORM_DIR`):
 
 ```bash

@@ -24,3 +24,8 @@ for t in firmware flasher; do
     "$cc" "${flags[@]}" "test/$t.c" "${libs[@]}" -o "$work/$t"
 done
 for t in firmware flasher codec nrf_link sender relay_ui; do "$work/$t"; done
+if [[ $(uname -s) == Linux ]]; then
+    "$cc" "${flags[@]}" test/usb_probe.c src/shared/usb_input.c "${libs[@]}" \
+        -Wl,--wrap=open,--wrap=close,--wrap=ioctl -o "$work/usb_probe"
+    "$work/usb_probe"
+fi
